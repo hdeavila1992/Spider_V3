@@ -1,0 +1,908 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape document_id: 9e2125f0eaa4eebbed04428b -->
+<robot name="Spider_V3">
+  <!-- Link body_spider -->
+  <link name="body_spider">
+    <inertial>
+      <origin xyz="0.00959038 -0.000429404 -0.0166251" rpy="0 0 0"/>
+      <mass value="0.267593"/>
+      <inertia ixx="0.000252792" ixy="8.31613e-06" ixz="5.6222e-05" iyy="0.000473526" iyz="-3.10399e-06" izz="0.000618858"/>
+    </inertial>
+    <!-- Part body_spider -->
+    <visual>
+      <origin xyz="-9.71445e-17 -2.09977e-16 -3.21468e-17" rpy="1.5708 1.52656e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/body_spider.stl"/>
+      </geometry>
+      <material name="body_spider_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-9.71445e-17 -2.09977e-16 -3.21468e-17" rpy="1.5708 1.52656e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/body_spider.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Frame centro (dummy link + fixed joint) -->
+  <link name="centro">
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-9"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <joint name="centro_frame" type="fixed">
+    <origin xyz="5.84995e-06 5.84995e-06 -0.0405" rpy="-3.14159 7.63278e-16 1.5708"/>
+    <parent link="body_spider"/>
+    <child link="centro"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+  <!-- Link p_1_i -->
+  <link name="p_1_i">
+    <inertial>
+      <origin xyz="-0.0117464 0.0171175 -0.0300108" rpy="0 0 0"/>
+      <mass value="0.0827779"/>
+      <inertia ixx="4.00178e-05" ixy="2.87586e-06" ixz="-9.01215e-07" iyy="2.67057e-05" iyz="6.4941e-06" izz="3.968e-05"/>
+    </inertial>
+    <!-- Part part_1 -->
+    <visual>
+      <origin xyz="-0.0135 0.0185 -0.0193" rpy="-1.5708 -2.61365e-16 -1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+      <material name="part_1_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0135 0.0185 -0.0193" rpy="-1.5708 -2.61365e-16 -1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r -->
+    <visual>
+      <origin xyz="-0.0330177 0.0371749 -0.0359" rpy="-7.27566e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0330177 0.0371749 -0.0359" rpy="-7.27566e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_2 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 1.16392e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_2_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 1.16392e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link eslabon -->
+  <link name="eslabon">
+    <inertial>
+      <origin xyz="-0.0445 1.57587e-16 -0.0029364" rpy="0 0 0"/>
+      <mass value="0.00964318"/>
+      <inertia ixx="3.40102e-07" ixy="2.45093e-23" ixz="6.62634e-22" iyy="1.10669e-05" iyz="-2.46137e-23" izz="1.1367e-05"/>
+    </inertial>
+    <!-- Part eslabon -->
+    <visual>
+      <origin xyz="-0.0382086 0 -0.002" rpy="1.5708 -5.59622e-17 1.48232e-18"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+      <material name="eslabon_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0382086 0 -0.002" rpy="1.5708 -5.59622e-17 1.48232e-18"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link p_2_1 -->
+  <link name="p_2_1">
+    <inertial>
+      <origin xyz="-0.0156876 -0.00028177 -0.0246265" rpy="0 0 0"/>
+      <mass value="0.0455436"/>
+      <inertia ixx="7.31602e-06" ixy="-5.89581e-07" ixz="1.70742e-06" iyy="2.7916e-05" iyz="8.63432e-08" izz="2.40068e-05"/>
+    </inertial>
+    <!-- Part mg996r_3 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.64107e-16 4.61544e-16 7.67568e-19"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_3_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.64107e-16 4.61544e-16 7.67568e-19"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part leg_end -->
+    <visual>
+      <origin xyz="-0.056061 -0.000173113 -0.0193" rpy="-1.5708 4.53193e-15 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+      <material name="leg_end_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.056061 -0.000173113 -0.0193" rpy="-1.5708 4.53193e-15 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from eslabon to p_2_1 -->
+  <joint name="leg3_a" type="revolute">
+    <origin xyz="-0.089 -1.38778e-17 -5.20417e-18" rpy="-3.14159 1.30519e-15 1.56282"/>
+    <parent link="eslabon"/>
+    <child link="p_2_1"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from p_1_i to eslabon -->
+  <joint name="leg2_a" type="revolute">
+    <origin xyz="0.012075 0.034 -0.046" rpy="1.5708 -0.0228053 -1.5708"/>
+    <parent link="p_1_i"/>
+    <child link="eslabon"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from body_spider to p_1_i -->
+  <joint name="leg1_a" type="revolute">
+    <origin xyz="0.0785 -0.0575 0.0012" rpy="3.14159 1.32302e-15 0.959931"/>
+    <parent link="body_spider"/>
+    <child link="p_1_i"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Link p_1_i_2 -->
+  <link name="p_1_i_2">
+    <inertial>
+      <origin xyz="-0.0117464 0.0171175 -0.0300108" rpy="0 0 0"/>
+      <mass value="0.0827779"/>
+      <inertia ixx="4.00178e-05" ixy="2.87586e-06" ixz="-9.01215e-07" iyy="2.67057e-05" iyz="6.4941e-06" izz="3.968e-05"/>
+    </inertial>
+    <!-- Part part_1_2 -->
+    <visual>
+      <origin xyz="-0.0135 0.0185 -0.0193" rpy="-1.5708 -1.17036e-15 -1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+      <material name="part_1_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0135 0.0185 -0.0193" rpy="-1.5708 -1.17036e-15 -1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_4 -->
+    <visual>
+      <origin xyz="-0.0330177 0.0371749 -0.0359" rpy="-8.65387e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_4_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0330177 0.0371749 -0.0359" rpy="-8.65387e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_5 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -3.02215e-32"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_5_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -3.02215e-32"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link eslabon_2 -->
+  <link name="eslabon_2">
+    <inertial>
+      <origin xyz="0.0445 1.50657e-16 -0.0029364" rpy="0 0 0"/>
+      <mass value="0.00964318"/>
+      <inertia ixx="3.40102e-07" ixy="3.6576e-25" ixz="1.72149e-37" iyy="1.10669e-05" iyz="3.86639e-38" izz="1.1367e-05"/>
+    </inertial>
+    <!-- Part eslabon_2 -->
+    <visual>
+      <origin xyz="0.0507914 -6.93889e-18 -0.002" rpy="1.5708 -4.68218e-32 -2.10302e-21"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+      <material name="eslabon_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0507914 -6.93889e-18 -0.002" rpy="1.5708 -4.68218e-32 -2.10302e-21"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link p_2_1_2 -->
+  <link name="p_2_1_2">
+    <inertial>
+      <origin xyz="-0.0156876 -0.00028177 -0.0246265" rpy="0 0 0"/>
+      <mass value="0.0455436"/>
+      <inertia ixx="7.31602e-06" ixy="-5.89581e-07" ixz="1.70742e-06" iyy="2.7916e-05" iyz="8.63432e-08" izz="2.40068e-05"/>
+    </inertial>
+    <!-- Part mg996r_6 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -2.3458e-20"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_6_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -2.3458e-20"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part leg_end_2 -->
+    <visual>
+      <origin xyz="-0.056061 -0.000173113 -0.0193" rpy="-1.5708 -4.62593e-16 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+      <material name="leg_end_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.056061 -0.000173113 -0.0193" rpy="-1.5708 -4.62593e-16 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from eslabon_2 to p_2_1_2 -->
+  <joint name="leg3_b" type="revolute">
+    <origin xyz="0.089 6.93889e-18 6.93889e-18" rpy="3.14159 1.34924e-14 -1.5708"/>
+    <parent link="eslabon_2"/>
+    <child link="p_2_1_2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from p_1_i_2 to eslabon_2 -->
+  <joint name="leg2_b" type="revolute">
+    <origin xyz="0.012075 0.034 -0.046" rpy="-1.5708 0.000225884 1.5708"/>
+    <parent link="p_1_i_2"/>
+    <child link="eslabon_2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from body_spider to p_1_i_2 -->
+  <joint name="leg1_b" type="revolute">
+    <origin xyz="-3.88578e-16 -0.0875 0.002" rpy="3.14159 1.56234e-15 5.51439e-16"/>
+    <parent link="body_spider"/>
+    <child link="p_1_i_2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Link p_1_i_3 -->
+  <link name="p_1_i_3">
+    <inertial>
+      <origin xyz="-0.0117464 0.0171175 -0.0300108" rpy="0 0 0"/>
+      <mass value="0.0827779"/>
+      <inertia ixx="4.00178e-05" ixy="2.87586e-06" ixz="-9.01215e-07" iyy="2.67057e-05" iyz="6.4941e-06" izz="3.968e-05"/>
+    </inertial>
+    <!-- Part part_1_3 -->
+    <visual>
+      <origin xyz="-0.0135 0.0185 -0.0193" rpy="-1.5708 -2.26671e-16 -1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+      <material name="part_1_3_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0135 0.0185 -0.0193" rpy="-1.5708 -2.26671e-16 -1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_7 -->
+    <visual>
+      <origin xyz="-0.0330177 0.0371749 -0.0359" rpy="7.7317e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_7_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0330177 0.0371749 -0.0359" rpy="7.7317e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_8 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 2.0525e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_8_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 2.0525e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link eslabon_3 -->
+  <link name="eslabon_3">
+    <inertial>
+      <origin xyz="0.0445 1.57594e-16 -0.0029364" rpy="0 0 0"/>
+      <mass value="0.00964318"/>
+      <inertia ixx="3.40102e-07" ixy="7.88278e-24" ixz="1.39949e-21" iyy="1.10669e-05" iyz="2.9075e-24" izz="1.1367e-05"/>
+    </inertial>
+    <!-- Part eslabon_3 -->
+    <visual>
+      <origin xyz="0.0507914 0 -0.002" rpy="1.5708 -5.63177e-17 2.69799e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+      <material name="eslabon_3_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0507914 0 -0.002" rpy="1.5708 -5.63177e-17 2.69799e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link p_2_1_3 -->
+  <link name="p_2_1_3">
+    <inertial>
+      <origin xyz="-0.0156876 -0.00028177 -0.0246265" rpy="0 0 0"/>
+      <mass value="0.0455436"/>
+      <inertia ixx="7.31602e-06" ixy="-5.89581e-07" ixz="1.70742e-06" iyy="2.7916e-05" iyz="8.63432e-08" izz="2.40068e-05"/>
+    </inertial>
+    <!-- Part mg996r_9 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-3.85595e-16 4.62524e-16 -2.28442e-19"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_9_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-3.85595e-16 4.62524e-16 -2.28442e-19"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part leg_end_3 -->
+    <visual>
+      <origin xyz="-0.056061 -0.000173113 -0.0193" rpy="-1.5708 -6.25188e-16 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+      <material name="leg_end_3_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.056061 -0.000173113 -0.0193" rpy="-1.5708 -6.25188e-16 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from eslabon_3 to p_2_1_3 -->
+  <joint name="leg3_c" type="revolute">
+    <origin xyz="0.089 6.93889e-18 -6.93889e-18" rpy="-3.14159 -4.68078e-15 -1.5708"/>
+    <parent link="eslabon_3"/>
+    <child link="p_2_1_3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from p_1_i_3 to eslabon_3 -->
+  <joint name="leg2_c" type="revolute">
+    <origin xyz="0.012075 0.034 -0.046" rpy="-1.5708 0.00641463 1.5708"/>
+    <parent link="p_1_i_3"/>
+    <child link="eslabon_3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from body_spider to p_1_i_3 -->
+  <joint name="leg1_c" type="revolute">
+    <origin xyz="-0.0785 -0.0575 0.002" rpy="3.14159 -5.78241e-16 -0.929404"/>
+    <parent link="body_spider"/>
+    <child link="p_1_i_3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Link p_1_d -->
+  <link name="p_1_d">
+    <inertial>
+      <origin xyz="-0.0117464 -0.0171119 -0.0300108" rpy="0 0 0"/>
+      <mass value="0.0827779"/>
+      <inertia ixx="4.00179e-05" ixy="-2.87907e-06" ixz="-9.01215e-07" iyy="2.67057e-05" iyz="-6.49918e-06" izz="3.96801e-05"/>
+    </inertial>
+    <!-- Part part_1_4 -->
+    <visual>
+      <origin xyz="-0.0135 -0.0185 -0.0163" rpy="1.5708 4.62593e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+      <material name="part_1_4_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0135 -0.0185 -0.0163" rpy="1.5708 4.62593e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_10 -->
+    <visual>
+      <origin xyz="-0.0330177 -0.0308251 -0.0359" rpy="1.13923e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_10_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0330177 -0.0308251 -0.0359" rpy="1.13923e-16 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_11 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -2.41583e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_11_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -2.41583e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link eslabon_4 -->
+  <link name="eslabon_4">
+    <inertial>
+      <origin xyz="-0.0445 1.64536e-16 -0.0029364" rpy="0 0 0"/>
+      <mass value="0.00964318"/>
+      <inertia ixx="3.40102e-07" ixy="8.14187e-25" ixz="-6.60533e-22" iyy="1.10669e-05" iyz="-1.87931e-24" izz="1.1367e-05"/>
+    </inertial>
+    <!-- Part eslabon_4 -->
+    <visual>
+      <origin xyz="-0.0382086 6.93889e-18 -0.002" rpy="1.5708 -2.01136e-17 -2.36533e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+      <material name="eslabon_4_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0382086 6.93889e-18 -0.002" rpy="1.5708 -2.01136e-17 -2.36533e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link p_2_d -->
+  <link name="p_2_d">
+    <inertial>
+      <origin xyz="-0.0156876 0.000286879 -0.0246265" rpy="0 0 0"/>
+      <mass value="0.0455436"/>
+      <inertia ixx="7.31589e-06" ixy="5.8937e-07" ixz="1.70742e-06" iyy="2.7916e-05" iyz="-9.04515e-08" izz="2.40066e-05"/>
+    </inertial>
+    <!-- Part mg996r_12 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.18369e-16 4.62705e-16 1.17741e-19"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_12_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.18369e-16 4.62705e-16 1.17741e-19"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part leg_end_4 -->
+    <visual>
+      <origin xyz="-0.056061 0.000173113 -0.0163" rpy="1.5708 5.64541e-15 3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+      <material name="leg_end_4_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.056061 0.000173113 -0.0163" rpy="1.5708 5.64541e-15 3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from eslabon_4 to p_2_d -->
+  <joint name="leg3_d" type="revolute">
+    <origin xyz="-0.089 6.93889e-18 1.9082e-17" rpy="-3.14159 -8.5084e-16 -1.57112"/>
+    <parent link="eslabon_4"/>
+    <child link="p_2_d"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from p_1_d to eslabon_4 -->
+  <joint name="leg2_d" type="revolute">
+    <origin xyz="0.012075 -0.034 -0.046" rpy="-1.5708 0.00327127 1.5708"/>
+    <parent link="p_1_d"/>
+    <child link="eslabon_4"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from body_spider to p_1_d -->
+  <joint name="leg1_d" type="revolute">
+    <origin xyz="0.0785 0.0575 -8.32667e-17" rpy="3.14159 -2.45174e-16 -0.938987"/>
+    <parent link="body_spider"/>
+    <child link="p_1_d"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Link p_1_d_2 -->
+  <link name="p_1_d_2">
+    <inertial>
+      <origin xyz="-0.0117464 -0.0171119 -0.0300108" rpy="0 0 0"/>
+      <mass value="0.0827779"/>
+      <inertia ixx="4.00179e-05" ixy="-2.87907e-06" ixz="-9.01215e-07" iyy="2.67057e-05" iyz="-6.49918e-06" izz="3.96801e-05"/>
+    </inertial>
+    <!-- Part part_1_5 -->
+    <visual>
+      <origin xyz="-0.0135 -0.0185 -0.0163" rpy="1.5708 6.15249e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+      <material name="part_1_5_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0135 -0.0185 -0.0163" rpy="1.5708 6.15249e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_13 -->
+    <visual>
+      <origin xyz="-0.0330177 -0.0308251 -0.0359" rpy="3.7463e-29 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_13_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0330177 -0.0308251 -0.0359" rpy="3.7463e-29 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_14 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 7.88296e-33"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_14_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 7.88296e-33"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link eslabon_5 -->
+  <link name="eslabon_5">
+    <inertial>
+      <origin xyz="-0.0445 1.57602e-16 -0.0029364" rpy="0 0 0"/>
+      <mass value="0.00964318"/>
+      <inertia ixx="3.40102e-07" ixy="5.03845e-23" ixz="5.7478e-37" iyy="1.10669e-05" iyz="-2.56804e-37" izz="1.1367e-05"/>
+    </inertial>
+    <!-- Part eslabon_5 -->
+    <visual>
+      <origin xyz="-0.0382086 0 -0.002" rpy="1.5708 -1.38674e-32 -8.99982e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+      <material name="eslabon_5_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0382086 0 -0.002" rpy="1.5708 -1.38674e-32 -8.99982e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link p_2_d_2 -->
+  <link name="p_2_d_2">
+    <inertial>
+      <origin xyz="-0.0156876 0.000286879 -0.0246265" rpy="0 0 0"/>
+      <mass value="0.0455436"/>
+      <inertia ixx="7.31589e-06" ixy="5.8937e-07" ixz="1.70742e-06" iyy="2.7916e-05" iyz="-9.04515e-08" izz="2.40066e-05"/>
+    </inertial>
+    <!-- Part mg996r_15 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -1.24102e-20"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_15_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -1.24102e-20"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part leg_end_5 -->
+    <visual>
+      <origin xyz="-0.056061 0.000173113 -0.0163" rpy="1.5708 -4.62593e-16 3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+      <material name="leg_end_5_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.056061 0.000173113 -0.0163" rpy="1.5708 -4.62593e-16 3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from eslabon_5 to p_2_d_2 -->
+  <joint name="leg3_e" type="revolute">
+    <origin xyz="-0.089 1.38778e-17 -1.5786e-16" rpy="3.14159 6.02105e-16 -1.59416"/>
+    <parent link="eslabon_5"/>
+    <child link="p_2_d_2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from p_1_d_2 to eslabon_5 -->
+  <joint name="leg2_e" type="revolute">
+    <origin xyz="0.012075 -0.034 -0.046" rpy="-1.5708 0.0235911 1.5708"/>
+    <parent link="p_1_d_2"/>
+    <child link="eslabon_5"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from body_spider to p_1_d_2 -->
+  <joint name="leg1_e" type="revolute">
+    <origin xyz="2.15106e-16 0.0875 -4.85723e-17" rpy="3.14159 -2.38136e-16 -3.57188e-16"/>
+    <parent link="body_spider"/>
+    <child link="p_1_d_2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Link p_1_d_3 -->
+  <link name="p_1_d_3">
+    <inertial>
+      <origin xyz="-0.0117464 -0.0171119 -0.0300108" rpy="0 0 0"/>
+      <mass value="0.0827779"/>
+      <inertia ixx="4.00179e-05" ixy="-2.87907e-06" ixz="-9.01215e-07" iyy="2.67057e-05" iyz="-6.49918e-06" izz="3.96801e-05"/>
+    </inertial>
+    <!-- Part part_1_6 -->
+    <visual>
+      <origin xyz="-0.0135 -0.0185 -0.0163" rpy="1.5708 4.62593e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+      <material name="part_1_6_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0135 -0.0185 -0.0163" rpy="1.5708 4.62593e-16 1.5708"/>
+      <geometry>
+        <mesh filename="package://assets/part_1.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_16 -->
+    <visual>
+      <origin xyz="-0.0330177 -0.0308251 -0.0359" rpy="7.88212e-17 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_16_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0330177 -0.0308251 -0.0359" rpy="7.88212e-17 1.5708 0"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part mg996r_17 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -7.88212e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_17_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-4.62593e-16 4.62593e-16 -7.88212e-17"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link eslabon_6 -->
+  <link name="eslabon_6">
+    <inertial>
+      <origin xyz="0.0445 1.57594e-16 -0.0029364" rpy="0 0 0"/>
+      <mass value="0.00964318"/>
+      <inertia ixx="3.40102e-07" ixy="-1.00886e-25" ixz="-1.16853e-21" iyy="1.10669e-05" iyz="-2.09952e-24" izz="1.1367e-05"/>
+    </inertial>
+    <!-- Part eslabon_6 -->
+    <visual>
+      <origin xyz="0.0507914 0 -0.002" rpy="1.5708 -2.78886e-17 3.15484e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+      <material name="eslabon_6_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0507914 0 -0.002" rpy="1.5708 -2.78886e-17 3.15484e-19"/>
+      <geometry>
+        <mesh filename="package://assets/eslabon.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link p_2_d_3 -->
+  <link name="p_2_d_3">
+    <inertial>
+      <origin xyz="-0.0156876 0.000286879 -0.0246265" rpy="0 0 0"/>
+      <mass value="0.0455436"/>
+      <inertia ixx="7.31589e-06" ixy="5.8937e-07" ixz="1.70742e-06" iyy="2.7916e-05" iyz="-9.04515e-08" izz="2.40066e-05"/>
+    </inertial>
+    <!-- Part mg996r_18 -->
+    <visual>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-5.28948e-16 4.63226e-16 -5.3546e-20"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+      <material name="mg996r_18_material">
+        <color rgba="0 0 0 0.686275"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0101 0.00317493 -0.0450927" rpy="-5.28948e-16 4.63226e-16 -5.3546e-20"/>
+      <geometry>
+        <mesh filename="package://assets/mg996r.stl"/>
+      </geometry>
+    </collision>
+    <!-- Part leg_end_6 -->
+    <visual>
+      <origin xyz="-0.056061 0.000173113 -0.0163" rpy="1.5708 -4.3889e-16 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+      <material name="leg_end_6_material">
+        <color rgba="0.647059 0.647059 0.647059 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.056061 0.000173113 -0.0163" rpy="1.5708 -4.3889e-16 -3.14159"/>
+      <geometry>
+        <mesh filename="package://assets/leg_end.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from eslabon_6 to p_2_d_3 -->
+  <joint name="leg3_f" type="revolute">
+    <origin xyz="0.089 6.93889e-18 9.19403e-17" rpy="3.14159 1.06041e-14 1.57253"/>
+    <parent link="eslabon_6"/>
+    <child link="p_2_d_3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from p_1_d_3 to eslabon_6 -->
+  <joint name="leg2_f" type="revolute">
+    <origin xyz="0.012075 -0.034 -0.046" rpy="1.5708 -0.00363611 -1.5708"/>
+    <parent link="p_1_d_3"/>
+    <child link="eslabon_6"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+  <!-- Joint from body_spider to p_1_d_3 -->
+  <joint name="leg1_f" type="revolute">
+    <origin xyz="-0.0785 0.0575 6.93889e-18" rpy="-3.14159 1.53118e-15 0.918742"/>
+    <parent link="body_spider"/>
+    <child link="p_1_d_3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793"/>
+  </joint>
+</robot>

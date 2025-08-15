@@ -1,0 +1,10 @@
+ {
+    "onshape_api": "https://cad.onshape.com",
+    "onshape_access_key": "IMguwRPsWvzoRaC9M3EfmAkz",
+    "onshape_secret_key": "eNfw1aJfMPqMA7ZywG7sagJPk4tdFQHT6ppHiClZbLLJz8lB",
+    "documentId": "9e2125f0eaa4eebbed04428b",
+    "drawCollisions": true,
+    "outputFormat": "urdf",
+    "assemblyName": "r1",
+    "useScads": true 
+}

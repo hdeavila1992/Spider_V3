@@ -1,0 +1,128 @@
+<mujoco model="onshape">
+  <compiler angle="radian"/>
+
+  <asset>
+    <mesh name="body_spider" file="body_spider.stl"/>
+    <mesh name="part_1" file="part_1.stl"/>
+    <mesh name="mg996r" file="mg996r.stl"/>
+    <mesh name="eslabon" file="eslabon.stl"/>
+    <mesh name="leg_end" file="leg_end.stl"/>
+  </asset>
+
+  <worldbody>
+  <body name="body_spider" pos="0 0 0.3" quat="0 1 0 0">
+    <inertial pos="0.00959038 -0.000429404 -0.0166251" mass="0.383" diaginertia="0.000252792 0.000473526 0.000618858"/>
+    <joint type="free" limited="false" actuatorfrclimited="false"/>
+    <geom quat="0.5 0.5 0.5 0.5" type="mesh" mesh="body_spider"/>
+    <site name="IMU" pos="29.638 -15.5 -41.733" size="0.2" rgba="0 1 0.5 1"/>
+    <body name="p_1_i" pos="0.0785 -0.0575 0.0012" quat="0 0.887011 0.461749 0">
+      <inertial pos="-0.0117464 0.0171175 -0.0300108" quat="0.592652 0.467635 -0.306758 0.579639" mass="0.154" diaginertia="4.241e-05 4.05244e-05 2.34691e-05"/>
+      <joint name="leg1_a" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+      <geom pos="-0.0135 0.0185 -0.0193" quat="0.5 -0.5 0.5 -0.5" type="mesh" mesh="part_1"/>
+      <geom pos="-0.0330177 0.0371749 -0.0359" quat="0.707107 0 0.707107 0" type="mesh" rgba="0.647059 0.647059 0.647059 1" mesh="mg996r"/>
+      <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" rgba="0 0 0 1" mesh="mg996r"/>
+      <body name="eslabon" pos="0.012075 0.034 -0.046" quat="0.505669 0.494266 -0.505669 -0.494266">
+        <inertial pos="-0.0445 0 -0.0029364" quat="0 0.707107 0 0.707107" mass="0.015" diaginertia="1.1367e-05 1.10669e-05 3.40102e-07"/>
+        <joint name="leg2_a" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+        <geom pos="-0.0382086 0 -0.002" quat="0.707107 0.707107 0 0" type="mesh" mesh="eslabon"/>
+        <body name="p_2_1" pos="-0.089 0 0" quat="0 -0.70992 -0.704282 0">
+          <inertial pos="-0.0156876 -0.00028177 -0.0246265" quat="0.464877 0.519622 0.529491 0.48324" mass="0.07" diaginertia="2.79333e-05 2.41794e-05 7.1261e-06"/>
+          <joint name="leg3_a" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+          <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" mesh="mg996r"/>
+          <geom pos="-0.056061 -0.000173113 -0.0193" quat="0 0 0.707107 -0.707107" type="mesh" rgba="0 0 0 1" mesh="leg_end"/>
+        </body>
+      </body>
+    </body>
+    <body name="p_1_i_2" pos="0 -0.0875 0.002" quat="0 1 0 0">
+      <inertial pos="-0.0117464 0.0171175 -0.0300108" quat="0.592652 0.467635 -0.306758 0.579639" mass="0.154" diaginertia="4.241e-05 4.05244e-05 2.34691e-05"/>
+      <joint name="leg1_b" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+      <geom pos="-0.0135 0.0185 -0.0193" quat="0.5 -0.5 0.5 -0.5" type="mesh" mesh="part_1"/>
+      <geom pos="-0.0330177 0.0371749 -0.0359" quat="0.707107 0 0.707107 0" type="mesh" rgba="0.647059 0.647059 0.647059 1" mesh="mg996r"/>
+      <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" rgba="0 0 0 1" mesh="mg996r"/>
+      <body name="eslabon_2" pos="0.012075 0.034 -0.046" quat="0.499944 -0.500056 -0.499944 0.500056">
+        <inertial pos="0.0445 0 -0.0029364" quat="0 0.707107 0 0.707107" mass="0.015" diaginertia="1.1367e-05 1.10669e-05 3.40102e-07"/>
+        <joint name="leg2_b" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+        <geom pos="0.0507914 0 -0.002" quat="0.707107 0.707107 0 0" type="mesh" mesh="eslabon"/>
+        <body name="p_2_1_2" pos="0.089 0 0" quat="0 0.707107 -0.707107 0">
+          <inertial pos="-0.0156876 -0.00028177 -0.0246265" quat="0.464877 0.519622 0.529491 0.48324" mass="0.07" diaginertia="2.79333e-05 2.41794e-05 7.1261e-06"/>
+          <joint name="leg3_b" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+          <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" mesh="mg996r"/>
+          <geom pos="-0.056061 -0.000173113 -0.0193" quat="0 0 0.707107 -0.707107" type="mesh" rgba="0 0 0 1" mesh="leg_end"/>
+        </body>
+      </body>
+    </body>
+    <body name="p_1_i_3" pos="-0.0785 -0.0575 0.002" quat="0 0.893955 -0.448157 0">
+      <inertial pos="-0.0117464 0.0171175 -0.0300108" quat="0.592652 0.467635 -0.306758 0.579639" mass="0.154" diaginertia="4.241e-05 4.05244e-05 2.34691e-05"/>
+      <joint name="leg1_c" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+      <geom pos="-0.0135 0.0185 -0.0193" quat="0.5 -0.5 0.5 -0.5" type="mesh" mesh="part_1"/>
+      <geom pos="-0.0330177 0.0371749 -0.0359" quat="0.707107 0 0.707107 0" type="mesh" rgba="0.647059 0.647059 0.647059 1" mesh="mg996r"/>
+      <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" rgba="0 0 0 1" mesh="mg996r"/>
+      <body name="eslabon_3" pos="0.012075 0.034 -0.046" quat="0.498394 -0.501601 -0.498394 0.501601">
+        <inertial pos="0.0445 0 -0.0029364" quat="0 0.707107 0 0.707107" mass="0.015" diaginertia="1.1367e-05 1.10669e-05 3.40102e-07"/>
+        <joint name="leg2_c" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+        <geom pos="0.0507914 0 -0.002" quat="0.707107 0.707107 0 0" type="mesh" mesh="eslabon"/>
+        <body name="p_2_1_3" pos="0.089 0 0" quat="0 -0.707107 0.707107 0">
+          <inertial pos="-0.0156876 -0.00028177 -0.0246265" quat="0.464877 0.519622 0.529491 0.48324" mass="0.07" diaginertia="2.79333e-05 2.41794e-05 7.1261e-06"/>
+          <joint name="leg3_c" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+          <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" mesh="mg996r"/>
+          <geom pos="-0.056061 -0.000173113 -0.0193" quat="0 0 0.707107 -0.707107" type="mesh" rgba="0 0 0 1" mesh="leg_end"/>
+        </body>
+      </body>
+    </body>
+    <body name="p_1_d" pos="0.0785 0.0575 0" quat="0 0.891798 -0.452435 0">
+      <inertial pos="-0.0117464 -0.0171119 -0.0300108" quat="0.467722 0.592872 -0.579478 0.306502" mass="0.154" diaginertia="4.24141e-05 4.0525e-05 2.34647e-05"/>
+      <joint name="leg1_d" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+      <geom pos="-0.0135 -0.0185 -0.0163" quat="0.5 0.5 0.5 0.5" type="mesh" mesh="part_1"/>
+      <geom pos="-0.0330177 -0.0308251 -0.0359" quat="0.707107 0 0.707107 0" type="mesh" rgba="0.647059 0.647059 0.647059 1" mesh="mg996r"/>
+      <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" rgba="0 0 0 1" mesh="mg996r"/>
+      <body name="eslabon_4" pos="0.012075 -0.034 -0.046" quat="0.499182 -0.500817 -0.499182 0.500817">
+        <inertial pos="-0.0445 0 -0.0029364" quat="0 0.707107 0 0.707107" mass="0.015" diaginertia="1.1367e-05 1.10669e-05 3.40102e-07"/>
+        <joint name="leg2_d" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+        <geom pos="-0.0382086 0 -0.002" quat="0.707107 0.707107 0 0" type="mesh" mesh="eslabon"/>
+        <body name="p_2_d" pos="-0.089 0 0" quat="0 -0.706992 0.707222 0">
+          <inertial pos="-0.0156876 0.000286879 -0.0246265" quat="0.483495 0.529211 0.519911 0.464608" mass="0.07" diaginertia="2.79333e-05 2.41792e-05 7.12596e-06"/>
+          <joint name="leg3_d" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+          <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" mesh="mg996r"/>
+          <geom pos="-0.056061 0.000173113 -0.0163" quat="0 0 0.707107 0.707107" type="mesh" rgba="0 0 0 1" mesh="leg_end"/>
+        </body>
+      </body>
+    </body>
+    <body name="p_1_d_2" pos="0 0.0875 0" quat="0 1 0 0">
+      <inertial pos="-0.0117464 -0.0171119 -0.0300108" quat="0.467722 0.592872 -0.579478 0.306502" mass="0.154" diaginertia="4.24141e-05 4.0525e-05 2.34647e-05"/>
+      <joint name="leg1_e" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+      <geom pos="-0.0135 -0.0185 -0.0163" quat="0.5 0.5 0.5 0.5" type="mesh" mesh="part_1"/>
+      <geom pos="-0.0330177 -0.0308251 -0.0359" quat="0.707107 0 0.707107 0" type="mesh" rgba="0.647059 0.647059 0.647059 1" mesh="mg996r"/>
+      <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" rgba="0 0 0 1" mesh="mg996r"/>
+      <body name="eslabon_5" pos="0.012075 -0.034 -0.046" quat="0.494068 -0.505863 -0.494068 0.505863">
+        <inertial pos="-0.0445 0 -0.0029364" quat="0 0.707107 0 0.707107" mass="0.015" diaginertia="1.1367e-05 1.10669e-05 3.40102e-07"/>
+        <joint name="leg2_e" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+        <geom pos="-0.0382086 0 -0.002" quat="0.707107 0.707107 0 0" type="mesh" mesh="eslabon"/>
+        <body name="p_2_d_2" pos="-0.089 0 0" quat="0 0.698798 -0.715319 0">
+          <inertial pos="-0.0156876 0.000286879 -0.0246265" quat="0.483495 0.529211 0.519911 0.464608" mass="0.07" diaginertia="2.79333e-05 2.41792e-05 7.12596e-06"/>
+          <joint name="leg3_e" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+          <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" mesh="mg996r"/>
+          <geom pos="-0.056061 0.000173113 -0.0163" quat="0 0 0.707107 0.707107" type="mesh" rgba="0 0 0 1" mesh="leg_end"/>
+        </body>
+      </body>
+    </body>
+    <body name="p_1_d_3" pos="-0.0785 0.0575 0" quat="0 -0.896332 -0.443384 0">
+      <inertial pos="-0.0117464 -0.0171119 -0.0300108" quat="0.467722 0.592872 -0.579478 0.306502" mass="0.154" diaginertia="4.24141e-05 4.0525e-05 2.34647e-05"/>
+      <joint name="leg1_f" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+      <geom pos="-0.0135 -0.0185 -0.0163" quat="0.5 0.5 0.5 0.5" type="mesh" mesh="part_1"/>
+      <geom pos="-0.0330177 -0.0308251 -0.0359" quat="0.707107 0 0.707107 0" type="mesh" rgba="0.647059 0.647059 0.647059 1" mesh="mg996r"/>
+      <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" rgba="0 0 0 1" mesh="mg996r"/>
+      <body name="eslabon_6" pos="0.012075 -0.034 -0.046" quat="0.500908 0.49909 -0.500908 -0.49909">
+        <inertial pos="0.0445 0 -0.0029364" quat="0 0.707107 0 0.707107" mass="0.015" diaginertia="1.1367e-05 1.10669e-05 3.40102e-07"/>
+        <joint name="leg2_f" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+        <geom pos="0.0507914 0 -0.002" quat="0.707107 0.707107 0 0" type="mesh" mesh="eslabon"/>
+        <body name="p_2_d_3" pos="0.089 0 0" quat="0 0.706492 0.707721 0">
+          <inertial pos="-0.0156876 0.000286879 -0.0246265" quat="0.483495 0.529211 0.519911 0.464608" mass="0.07" diaginertia="2.79333e-05 2.41792e-05 7.12596e-06"/>
+          <joint name="leg3_f" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-1 1"/>
+          <geom pos="-0.0101 0.00317493 -0.0450927" quat="1 0 0 0" type="mesh" mesh="mg996r"/>
+          <geom pos="-0.056061 0.000173113 -0.0163" quat="0 0 -0.707107 -0.707107" type="mesh" rgba="0 0 0 1" mesh="leg_end"/>
+        </body>
+      </body>
+    </body>
+  </body>
+  </worldbody>
+</mujoco>

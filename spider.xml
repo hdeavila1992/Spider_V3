@@ -1,0 +1,39 @@
+<mujoco model="spider">
+    <include file="mjmodel.xml"/>
+    <actuator>
+    <!-- Leg a -->
+        <position name="leg1_a_motor" joint="leg1_a" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" gear="-1"  />
+        <position name="leg2_a_motor" joint="leg2_a" kp="2.0" kv="0.01"   ctrlrange="-1.57 1.57" forcerange="-15 15"   />
+        <position name="leg3_a_motor" joint="leg3_a" kp="2.0" kv="0.01"   ctrlrange="-1.57 1.57" forcerange="-15 15"  />
+    <!-- Leg b -->
+        <position name="leg1_b_motor" joint="leg1_b" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" gear="-1"/>
+        <position name="leg2_b_motor" joint="leg2_b" kp="2.0" kv="0.01"   ctrlrange="-1.57 1.57" forcerange="-15 15" />
+        <position name="leg3_b_motor" joint="leg3_b" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+    <!-- Leg c -->
+        <position name="leg1_c_motor" joint="leg1_c" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" gear="-1"/>
+        <position name="leg2_c_motor" joint="leg2_c" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+        <position name="leg3_c_motor" joint="leg3_c" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+    <!-- Leg d -->
+        <position name="leg1_d_motor" joint="leg1_d" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" gear="-1"/>
+        <position name="leg2_d_motor" joint="leg2_d" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+        <position name="leg3_d_motor" joint="leg3_d" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+    <!-- Leg e -->
+        <position name="leg1_e_motor" joint="leg1_e" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" gear="-1"/>
+        <position name="leg2_e_motor" joint="leg2_e" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+        <position name="leg3_e_motor" joint="leg3_e" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+    <!-- Leg f -->
+        <position name="leg1_f_motor" joint="leg1_f" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" gear="-1"/>
+        <position name="leg2_f_motor" joint="leg2_f" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+        <position name="leg3_f_motor" joint="leg3_f" kp="2.0" kv="0.01"  ctrlrange="-1.57 1.57" forcerange="-15 15" />
+
+        <!-- Add other motors as needed -->
+    </actuator>
+
+    <sensor>
+        <!-- Define touch sensor that detects contact forces -->
+        <accelerometer name="acc_sensor" site="IMU" noise="0.001"/>
+        <gyro name="gyro_sensor" site="IMU"  noise="0.001"/>
+
+    </sensor>
+
+</mujoco>

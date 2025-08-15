@@ -1,0 +1,3 @@
+$env:ONSHAPE_API="https://cad.onshape.com"
+$env:ONSHAPE_ACCESS_KEY="IMguwRPsWvzoRaC9M3EfmAkz"
+$env:ONSHAPE_SECRET_KEY="eNfw1aJfMPqMA7ZywG7sagJPk4tdFQHT6ppHiClZbLLJz8lB"

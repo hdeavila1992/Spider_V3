@@ -1,0 +1,87 @@
+import mujoco
+import numpy as np
+
+class MuJoCoRecorder:
+    def __init__(self, model, data):
+        self.model = model
+        self.data = data
+        self.states = []
+        
+    def record_state(self):
+        """Record current state of the simulation"""
+        state = {
+            'qpos': self.data.qpos.copy(),
+            'qvel': self.data.qvel.copy(),
+            'time': self.data.time
+        }
+        self.states.append(state)
+    
+    def replay_episode(self):
+        """Replay recorded states"""
+        if not self.states:
+            print("No states recorded!")
+            return
+            
+        for state in self.states:
+            # Reset to saved state
+            self.data.qpos[:] = state['qpos']
+            self.data.qvel[:] = state['qvel']
+            self.data.time = state['time']
+            
+            # Forward kinematics to update rendering state
+            mujoco.mj_forward(self.model, self.data)
+            
+            # Here you can add your rendering code
+            # For example, if using mujoco's built-in viewer:
+            # viewer.render()
+
+# Example usage
+def run_and_record_episode():
+    # Initialize MuJoCo
+    model = mujoco.load_model('your_model.xml')
+    data = mujoco.MjData(model)
+    
+    # Create recorder
+    recorder = MuJoCoRecorder(model, data)
+    
+    # Run episode
+    for step in range(1000):  # Example episode length
+        # Your control logic here
+        action = [0.0] * model.nu  # Example: zero action
+        
+        # Apply action and step simulation
+        data.ctrl[:] = action
+        mujoco.mj_step(model, data)
+        
+        # Record state
+        recorder.record_state()
+    
+    return recorder
+
+# Replay with visualization
+def replay_with_viewer(recorder):
+    # Initialize viewer
+    viewer = mujoco.Viewer(recorder.model, recorder.data)
+    
+    try:
+        # Replay episode
+        for state in recorder.states:
+            # Reset to saved state
+            recorder.data.qpos[:] = state['qpos']
+            recorder.data.qvel[:] = state['qvel']
+            recorder.data.time = state['time']
+            
+            # Update physics and render
+            mujoco.mj_forward(recorder.model, recorder.data)
+            viewer.render()
+            
+    finally:
+        viewer.close()
+
+# Full example
+if __name__ == "__main__":
+    # Run and record episode
+    recorder = run_and_record_episode()
+    
+    # Replay episode
+    replay_with_viewer(recorder)

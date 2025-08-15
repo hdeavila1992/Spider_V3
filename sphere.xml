@@ -1,0 +1,20 @@
+<mujoco model="sphere">
+  <!-- … otras secciones (compiler, option, asset, etc.) … -->
+
+  <worldbody>
+    <!-- Esfera de radio 0.1 en (10, 0, 0.1) -->
+    <geom
+      name="esfera1"
+      type="sphere"
+      size="0.1"          
+      pos="10 0 0.1"      
+      mass="0.1"          
+      rgba="0.8 0.2 0.2 1" 
+    />
+  </worldbody>
+ <!-- radio = 0.1 m  -->
+ <!-- x = 10, y = 0, z = 0.1 -->
+ <!-- opcional: masa en kg -->
+ <!-- opcional: color (rojo semitransparente) -->
+  <!-- … actuators, sensors, etc. … -->
+</mujoco>
