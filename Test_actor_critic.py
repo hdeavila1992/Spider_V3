@@ -5,6 +5,7 @@ from ambiente_gym_spider_virtual import Spider
 from stable_baselines3.common.vec_env import DummyVecEnv
 
 # 1. Recreate the environment (needed!)
+max_step=Spider().max_steps
 env =DummyVecEnv([lambda: Spider()])
 
 # 2. Load the saved model
@@ -14,9 +15,8 @@ model = PPO.load("PPO_spider_model_128_80p_to_34_modifie_mass", env=env)
 obs = env.reset()
 print(obs)
 dones=False 
-c=0
-                       
-while not (dones or c>2000000):
+c=0                       
+while not (dones or c>max_step):
     action, _states = model.predict(obs)
     #observation, reward, terminated, truncated, info
     obs, rewards, dones, info = env.step(action)

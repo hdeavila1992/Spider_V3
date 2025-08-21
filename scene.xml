@@ -1,6 +1,7 @@
 <mujoco model="cassie scene">
-  <!-- <option timestep="0.02"/> por defecto 0.01 -->
- <!--  <option integrator="Euler"/> Integrador inestable-->
+  <option timestep="0.0001"/> 
+ <option integrator="implicitfast"/> 
+ <option viscosity="0.001" /> 
   <include file="sphere.xml" />
   <include file="spider.xml"/>
 

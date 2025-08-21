@@ -77,7 +77,7 @@ class Spider(gym.Env):
         self.data = mujoco.MjData(self.model)
         self.recorder =MuJoCoRecorder(self.model, self.data)
         # Environment parameters
-        self.max_steps = 200000
+        self.max_steps = 400000000
         #his is Pain and will be used when exceed angular lími
         self.pain=0.0
         #initial pos:
@@ -188,11 +188,11 @@ class Spider(gym.Env):
             print("---------------Normalize action----------------")
             print(action)
             action=self.change_order_vector_for_virtual_enviroment(action)
-        def limiting_action_space(value: float,limit_inferior=(-50.0/180)*np.pi,limit_superior=(50.0/180)*np.pi):
-            if value < limit_inferior:
+        def limiting_action_space(value: float,limit_inferior=(-60.0/180)*np.pi,limit_superior=(60.0/180)*np.pi):
+            if value <= limit_inferior:
                 value=limit_inferior
                 self.pain+=1
-            elif value > limit_superior:
+            elif value >= limit_superior:
                 value=limit_superior
                 self.pain+=1
             return value
@@ -267,9 +267,12 @@ class Spider(gym.Env):
             reward = 1000.0  # Positive reward for reaching target
             inf="Alcanzo la Pelota!!"
             terminated = True
-        if  np.linalg.norm(self.agent_pos-self.target_pos)>np.linalg.norm(self.initial_agent_pos-self.target_pos):
-            forward_reward=(1/np.linalg.norm(self.agent_pos-self.target_pos))
-            self.initial_agent_pos=self.agent_pos.copy()
+        distance_agent_to_target=np.linalg.norm(self.agent_pos-self.target_pos)
+        distance_initial_to_target=np.linalg.norm(self.initial_agent_pos-self.target_pos)
+        forward_reward=0.0
+        if  distance_initial_to_target>distance_agent_to_target:
+            forward_reward=(5/distance_agent_to_target)
+            self.initial_agent_pos=self.agent_pos*1.0
         #else:
         #    forward_reward=-10#-0.1*np.linalg.norm(self.agent_pos-self.target_pos)
 
