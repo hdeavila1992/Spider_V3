@@ -38,7 +38,7 @@ if __name__ == "__main__":
     model = PPO("MlpPolicy", gym_env, verbose=0, device="cpu",learning_rate=0.00015)
     print("Dispositivo del modelo:", model.device)
     print("Modelo configurado")
-    model.learn(total_timesteps=9900000)
+    model.learn(total_timesteps=990000)
     print("Entrenamiento realizado")
     model.save("PPO_spider_model_128_80p_to_34_modifie_mass")
     print("Modelo salvado")

@@ -23,8 +23,8 @@ while not (dones or c>2000000):
     #print(obs)
     #print(rewards)
     c+=1
-print(dones)
-print(info)
+#print(dones)
+#print(info)
 env.render()
 
 
