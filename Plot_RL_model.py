@@ -3,15 +3,16 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # Configuración estética con seaborn
-sns.set(style="darkgrid")
+sns.set_theme(style="darkgrid")
 
 # Cargar datos del monitor.csv (saltamos la primera línea con metadatos)
+print("loading monitor.csv")
 log_file = "logs/monitor.csv"
 df = pd.read_csv(log_file, skiprows=1)
 
 # Mostrar las primeras filas para verificar
 print(df.head())
-
+print("Creating plots...")
 # Graficar recompensa total (r) a lo largo de episodios
 plt.figure(figsize=(12,6))
 sns.lineplot(data=df, x=df.index, y='r')
@@ -38,6 +39,8 @@ plt.xlabel('Episodio')
 plt.ylabel('Tiempo (s)')
 plt.savefig("Tiempo_por_episodio_segundos.png")
 plt.close()
+print("Plots created successfully.")
+print("All operations completed successfully.✅")
 
 
 

@@ -1,4 +1,4 @@
-from ambiente_gym_spider_real import Spider
+from gym_enviroment_AudacIA_six_leggedRobot_vreal import Spider
 import time
 # Clase del robot araña
 class SpiderBot:

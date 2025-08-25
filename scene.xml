@@ -1,5 +1,5 @@
 <mujoco model="cassie scene">
-  <option timestep="0.0001"/> 
+  <option timestep="0.0002"/> <!--  This is critic lower the better but you can crash all if is too low  -->
  <option integrator="implicitfast"/> 
  <option viscosity="0.001" /> 
   <include file="sphere.xml" />

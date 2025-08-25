@@ -6,13 +6,18 @@ import time
 
 
 class Spider(gym.Env):
+    """Spider environment for controlling a spider robot.
+
+    Args:
+        gym (_gymnasium_): _Principal class for creating and managing the environment_
+    """
 
     def __init__(self):
-        # The size of the square grid
-        'Inicializa el ambiente'
-        self.contador=0
-        self.proportion=1.0
-        self.terminate_step=1000
+        """Initialize the Spider environment.
+        """
+        self.contador=0 # Step counter
+        self.proportion=1.0 # Proportion factor for scaling
+        self.terminate_step=1000 # Step at which to terminate the episode
 
         # Define the agent and target location; randomly chosen in `reset` and updated in `step`
         self._agent_aceleration = np.array([0, 0, 0, 0], dtype=np.float32)#Modificar

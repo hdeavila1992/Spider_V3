@@ -1,4 +1,4 @@
-from  ambiente_gym_spider_real import Spider as Real_Spider
+from  gym_enviroment_AudacIA_six_leggedRobot_vreal import Spider as Real_Spider
 from  ambiente_gym_spider_virtual import Spider as Virtual_Spider
 import numpy as np
 from Spider_dance import SpiderBot

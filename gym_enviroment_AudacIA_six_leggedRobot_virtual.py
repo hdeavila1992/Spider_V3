@@ -11,9 +11,9 @@ turtle_effect_counter=[0,0]
 
 class MuJoCoRecorder:
     """
-    This calss allow me to initialize the Mujoco enviroment
+    This class allow me to initialize the Mujoco enviroment
         It contains:
-        sefl.mode: Model Of MUJOCO save as .xml file;
+        self.model: Model Of MUJOCO saved as .xml file;
         self.data: contains extra data about the environment;
         self.states=[] Empty list of states
     """
@@ -60,8 +60,9 @@ class MuJoCoRecorder:
 
 class Spider(gym.Env):
     """
-    A simple 2D navigation environment where an agent needs to reach a target position.
-    The agent can move in four directions: up, down, left, right.
+    A Mujoco-based spider robot environment with 18 actuators controlling six legs, each with three joints.
+    The agent's goal is to navigate the spider robot towards a target position using continuous joint control.
+    Observations include joint angles, agent position, accelerometer and gyroscope sensor data, and target position.
     """
 
     def __init__(self,render_mode="human",gym_wrap="False"):
@@ -72,19 +73,33 @@ class Spider(gym.Env):
         self.xml_path = './scene.xml'
         self.render_mode=render_mode
         self.wrapper_inside_gym=gym_wrap
+        # actuator_names defines the mapping between each actuator and its corresponding leg and joint in the physical spider model.
+        # The ordering is: [leg1_a, leg2_a, leg3_a, leg1_b, leg2_b, leg3_b, ..., leg1_f, leg2_f, leg3_f],
+        # where each group of three actuators corresponds to a leg (a-f) and its three joints (1-3).
+        self.actuator_names = [
+            'leg1_a_motor', 'leg2_a_motor', 'leg3_a_motor',
+            'leg1_b_motor', 'leg2_b_motor', 'leg3_b_motor',
+            'leg1_c_motor', 'leg2_c_motor', 'leg3_c_motor',
+            'leg1_d_motor', 'leg2_d_motor', 'leg3_d_motor',
+            'leg1_e_motor', 'leg2_e_motor', 'leg3_e_motor',
+            'leg1_f_motor', 'leg2_f_motor', 'leg3_f_motor'
+        ]
         # Load the model from the XML file
         self.model = mujoco.MjModel.from_xml_path(self.xml_path)
         self.data = mujoco.MjData(self.model)
         self.recorder =MuJoCoRecorder(self.model, self.data)
+        #Mujoco time step
+        self.Mujoco_simulation_timestep = self.model.opt.timestep
         # Environment parameters
-        self.max_steps = 400000000
-        #his is Pain and will be used when exceed angular lími
-        self.pain=0.0
+        self.max_steps = 40000000
+        # Forward factor
+        self.forward_factor = 5.0
+        # This is Pain and will be used when exceed angular limits
+        self.pain = 0.0
         #initial pos:
-        self.initial_agent_pos=[0.0,0.0,0.0]
-        # Action space: 0=up, 1=right, 2=down, 3=left
-        #self.action_space = spaces.Box(low=-np.pi/180,high=np.pi/180,shape=(18,),dtype=np.float32) #Potencial
-        self.action_space=spaces.MultiDiscrete([3]*18)
+        self.initial_agent_pos = [0.0, 0.0, 0.0]
+        # Action space: 0=Reduce angle, 1=Do nothing, 2=Increase angles,
+        self.action_space = spaces.MultiDiscrete([3] * 18)
 
         # Observation space: agent position (x,y) and target position (x,y)
         self.observation_space = spaces.Box(low=-np.inf, high=np.inf, shape=(12+18,), dtype=np.float64)
@@ -116,32 +131,17 @@ class Spider(gym.Env):
 
         # Get sensor readings
         acc_sensor,gyr_sensor=self.get_sensor_data()
-        self.Initial_acc_sensor=acc_sensor
-        self.Initial_gyr_sensor=gyr_sensor
+        self.prev_acc_sensor=acc_sensor
+        self.prev_gyr_sensor=gyr_sensor
         # Get body ID by name
         body_id = self.model.body('body_spider').id
         self.agent_pos =np.array(self.data.xpos[body_id])
         #Reset initial agent pos.
         self.initial_agent_pos=self.agent_pos.copy()*1.0
         #Reset initial angles
-        self.mujoco_angles=[self.data.ctrl[self.model.actuator('leg1_a_motor').id],
-                        self.data.ctrl[self.model.actuator('leg2_a_motor').id],
-                        self.data.ctrl[self.model.actuator('leg3_a_motor').id],
-                        self.data.ctrl[self.model.actuator('leg1_b_motor').id],
-                        self.data.ctrl[self.model.actuator('leg2_b_motor').id],
-                        self.data.ctrl[self.model.actuator('leg3_b_motor').id],
-                        self.data.ctrl[self.model.actuator('leg1_c_motor').id],
-                        self.data.ctrl[self.model.actuator('leg2_c_motor').id],
-                        self.data.ctrl[self.model.actuator('leg3_c_motor').id],
-                        self.data.ctrl[self.model.actuator('leg1_d_motor').id],
-                        self.data.ctrl[self.model.actuator('leg2_d_motor').id],
-                        self.data.ctrl[self.model.actuator('leg3_d_motor').id],
-                        self.data.ctrl[self.model.actuator('leg1_e_motor').id],
-                        self.data.ctrl[self.model.actuator('leg2_e_motor').id],
-                        self.data.ctrl[self.model.actuator('leg3_e_motor').id],
-                        self.data.ctrl[self.model.actuator('leg1_f_motor').id],
-                        self.data.ctrl[self.model.actuator('leg2_f_motor').id],
-                        self.data.ctrl[self.model.actuator('leg3_f_motor').id] ]
+        self.mujoco_angles=self.model_actuator_angles() 
+        #Reset initial agent to target distance
+        self.distance_initial_to_target=np.linalg.norm(self.initial_agent_pos-self.target_pos)
 
         observation =np.concatenate([self.mujoco_angles,self.agent_pos,acc_sensor,gyr_sensor,self.target_pos])
         info = {}
@@ -150,19 +150,32 @@ class Spider(gym.Env):
         #self.viewer.sync()
         return observation, info
 
+    def model_actuator_angles(self):
+        """
+        Returns a list of current actuator angles for all spider legs.
+
+        Returns:
+            list: A Python list of 18 actuator angles (float), in the order defined by self.actuator_names.
+            Shape: (18,)
+        """
+        return [self.data.ctrl[self.model.actuator(name).id] for name in self.actuator_names]
+
     def normalize_action_for_virtual_enviroment(self,action,increased_factor=np.pi/360 ):
         action=(np.array(action)-1)*increased_factor
         #action=action-np.pi/2
         return action
 
-    def change_order_vector_for_virtual_enviroment(self,action):
-        original_action=action.copy()
-        return [original_action[0],original_action[1],original_action[2],
-                original_action[6],original_action[7],original_action[8],
-                original_action[12],original_action[13],original_action[14],
-                original_action[3],original_action[4],original_action[5],
-                original_action[9],original_action[10],original_action[11],
-                original_action[15],original_action[16],original_action[17]]
+    def reorder_action_vector_for_virtual_environment(self, action):
+        original_action = action.copy()
+        # The following mapping reorders the action vector so that each group of three actions corresponds to the physical order of the spider's legs and joints as expected by the MuJoCo model.
+        # This is necessary because the environment expects actions in the order: [leg1_a, leg2_a, leg3_a, leg1_b, leg2_b, leg3_b, ..., leg1_f, leg2_f, leg3_f],
+        # but the agent or external code may provide actions in a different order. This mapping ensures correct correspondence between action indices and actuators.
+        return [original_action[0], original_action[1], original_action[2],
+                original_action[6], original_action[7], original_action[8],
+                original_action[12], original_action[13], original_action[14],
+                original_action[3], original_action[4], original_action[5],
+                original_action[9], original_action[10], original_action[11],
+                original_action[15], original_action[16], original_action[17]]
 
     def get_sensor_data(self):
         # Get sensor readings
@@ -179,32 +192,34 @@ class Spider(gym.Env):
         gyr_sensor=np.array(self.data.sensordata[start_gyr_idx:end_gyr_idx])
         return acc_sensor, gyr_sensor
 
-    def step(self, action,correct=False,increased_factor=np.pi/180 ):
+    def step(self, action, correct=False, increased_factor=np.pi/180):
         """Execute one step in the environment."""
         self.current_step += 1
-        self.pain=0#<----This is Pain factor
-        action=self.normalize_action_for_virtual_enviroment(action,increased_factor)
-        if correct==True:
+        self.pain = 0  # <----This is Pain factor
+        action = self.reorder_action_vector_for_virtual_environment(action)
+        if correct == True:
             print("---------------Normalize action----------------")
             print(action)
-            action=self.change_order_vector_for_virtual_enviroment(action)
-        def limiting_action_space(value: float,limit_inferior=(-60.0/180)*np.pi,limit_superior=(60.0/180)*np.pi):
+            action = self.change_order_vector_for_virtual_environment(action)
+
+        def limiting_action_space(value: float, limit_inferior=(-60.0 / 180) * np.pi, limit_superior=(60.0 / 180) * np.pi):
             if value <= limit_inferior:
-                value=limit_inferior
-                self.pain+=1
+                value = limit_inferior
+                self.pain += 1
             elif value >= limit_superior:
-                value=limit_superior
-                self.pain+=1
+                value = limit_superior
+                self.pain += 1
             return value
 
         # Move agent based on action
+        # first leg
         self.data.ctrl[self.model.actuator('leg1_a_motor').id] =limiting_action_space( self.data.ctrl[self.model.actuator('leg1_a_motor').id]+ action[0])
         self.data.ctrl[self.model.actuator('leg2_a_motor').id] =limiting_action_space( self.data.ctrl[self.model.actuator('leg2_a_motor').id]+ action[1])
         self.data.ctrl[self.model.actuator('leg3_a_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg3_a_motor').id] +action[2])
         #Second leg
         self.data.ctrl[self.model.actuator('leg1_b_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg1_b_motor').id]+ action[3])
         self.data.ctrl[self.model.actuator('leg2_b_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg2_b_motor').id]+ action[4])
-        self.data.ctrl[self.model.actuator('leg3_b_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg3_c_motor').id]+ action[5])
+        self.data.ctrl[self.model.actuator('leg3_b_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg3_b_motor').id]+ action[5])
         #third leg
         self.data.ctrl[self.model.actuator('leg1_c_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg1_c_motor').id]+action[6])
         self.data.ctrl[self.model.actuator('leg2_c_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg2_c_motor').id]+action[7])
@@ -213,7 +228,7 @@ class Spider(gym.Env):
         self.data.ctrl[self.model.actuator('leg1_d_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg1_d_motor').id]+action[9])
         self.data.ctrl[self.model.actuator('leg2_d_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg2_d_motor').id]+action[10])
         self.data.ctrl[self.model.actuator('leg3_d_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg3_d_motor').id]+action[11])
-        #fith leg
+        #fifth leg
         self.data.ctrl[self.model.actuator('leg1_e_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg1_e_motor').id]+action[12])
         self.data.ctrl[self.model.actuator('leg2_e_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg2_e_motor').id]+action[13])
         self.data.ctrl[self.model.actuator('leg3_e_motor').id] =limiting_action_space(self.data.ctrl[self.model.actuator('leg3_e_motor').id]+action[14])
@@ -244,17 +259,23 @@ class Spider(gym.Env):
                 self.data.ctrl[self.model.actuator('leg3_f_motor').id] ]
         # Get sensor readings
         acc_sensor,gyr_sensor=self.get_sensor_data()
-        #We asumen Noisy DATA
-        acc_sensor=self.Initial_acc_sensor+0.7*(acc_sensor-self.Initial_acc_sensor)
-        gyr_sensor=self.Initial_gyr_sensor+0.7*(gyr_sensor-self.Initial_gyr_sensor)
-        self.Initial_acc_sensor=acc_sensor
-        self.Initial_gyr_sensor=gyr_sensor
+        # Smooth sensor readings to reduce noise; the smoothing factor (0.7) was empirically chosen for stable sensor updates.
+        if not hasattr(self, 'prev_acc_sensor') or self.prev_acc_sensor is None or self.prev_acc_sensor.shape != acc_sensor.shape:
+            self.prev_acc_sensor = acc_sensor.copy()
+        if not hasattr(self, 'prev_gyr_sensor') or self.prev_gyr_sensor is None or self.prev_gyr_sensor.shape != gyr_sensor.shape:
+            self.prev_gyr_sensor = gyr_sensor.copy()
+        #---------------------------------------------------
+        acc_sensor = self.prev_acc_sensor + 0.7 * (acc_sensor - self.prev_acc_sensor)
+        gyr_sensor = self.prev_gyr_sensor + 0.7 * (gyr_sensor - self.prev_gyr_sensor)
+        #--------------------------------------------------
+        self.prev_acc_sensor = acc_sensor
+        self.prev_gyr_sensor = gyr_sensor
 
         # Get body ID by name
         body_id = self.model.body('body_spider').id
         self.agent_pos =np.array(self.data.xpos[body_id])
         # Calculate distance to target
-        distance = np.linalg.norm(self.agent_pos - self.target_pos)
+        current_distance = np.linalg.norm(self.agent_pos - self.target_pos)
         #self.target_pos+=-0.004
 
         # Define reward
@@ -263,21 +284,18 @@ class Spider(gym.Env):
         truncated = False
 
         # Check if agent reached target
-        if distance < 0.1:
+        if current_distance < 0.1:
             reward = 1000.0  # Positive reward for reaching target
-            inf="Alcanzo la Pelota!!"
+            info = "Target reached!!"
             terminated = True
-        distance_agent_to_target=np.linalg.norm(self.agent_pos-self.target_pos)
-        distance_initial_to_target=np.linalg.norm(self.initial_agent_pos-self.target_pos)
-        forward_reward=0.0
-        if  distance_initial_to_target>distance_agent_to_target:
-            forward_reward=(5/distance_agent_to_target)
-            self.initial_agent_pos=self.agent_pos*1.0
-        #else:
-        #    forward_reward=-10#-0.1*np.linalg.norm(self.agent_pos-self.target_pos)
-
-        reward=forward_reward+self.pain#-ANGULAR_FACTOR*np.linalg.norm(np.array(gyr_sensor))
-
+        forward_reward = 0.0
+        if current_distance < self.distance_initial_to_target:
+            forward_reward = (self.forward_factor / current_distance)
+            self.initial_agent_pos = self.agent_pos.copy()
+            self.distance_initial_to_target = np.linalg.norm(self.initial_agent_pos-self.target_pos)
+        else:
+            forward_reward = -1.0 # Small penalty for doing nothing.
+        reward = forward_reward + self.pain # -ANGULAR_FACTOR*np.linalg.norm(np.array(gyr_sensor))
         # Check if max steps reached
         if self.current_step >= self.max_steps:
             truncated = True
@@ -297,7 +315,7 @@ class Spider(gym.Env):
 
         observation =np.concatenate([self.mujoco_angles,self.agent_pos,acc_sensor,gyr_sensor,self.target_pos])
         info = {
-            'distance': distance,
+            'distance': current_distance,
             'steps': self.current_step
         }
 
@@ -307,24 +325,16 @@ class Spider(gym.Env):
         return observation, reward, terminated, truncated, info
 
     def render(self):
-        #Render the environment
-        # Initialize viewer
-        self.recorder.replay_episode()
-        """"
-        try:
-            # Replay episode
-            for state in self.recorder.states:
-            # Reset to saved state
-                self.recorder.data.qpos[:] = state['qpos']
-                self.recorder.data.qvel[:] = state['qvel']
-                self.recorder.data.time = state['time']
-
-                # Update physics and render
-                mujoco.mj_forward(self.recorder.model, self.recorder.data)
-                viewer.sync()
-        finally:
-            pass
-    """
+        """Render the environment.
+        """
+        self.recorder.replay_episode() # Replay recorded episode
+        #if self.render_mode == "human" and self.wrapper_inside_gym=="False":
+        #    if not hasattr(self, 'viewer') or self.viewer is None:
+        #        self.viewer = mujoco.viewer.launch_passive(self.model, self.data) # Initialize viewer
+        #    if self.viewer.is_running():
+         #       self.viewer.sync() # Sync viewer with environment
+         #   else:
+         #       self.viewer = None # Viewer is not running
 
 """
 # Example usage
